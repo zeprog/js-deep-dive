@@ -4,20 +4,18 @@ function analyzeTransactions(data) {
   const report = {
     sum: 0,
     validCount: 0,
-    min: 0,
-    max: 0,
+    min: Infinity,
+    max: -Infinity,
     errors: []
   }
-  const min = Infinity
-  const max = -Infinity
   for(element of data) {
     if(typeof element === 'number' && !isNaN(element) && isFinite(element)) {
       report.sum += element
       report.validCount += 1
-      if(element < min) {
+      if(element < report.min) {
         report.min = element
       }
-      if(element > max) {
+      if(element > report.max) {
         report.max = element
       }
     } else {
