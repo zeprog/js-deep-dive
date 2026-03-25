@@ -9,7 +9,7 @@ function analyzeTransactions(data) {
     errors: []
   }
   for(element of data) {
-    if(typeof element === 'number' && !isNaN(element) && isFinite(element)) {
+    if(typeof element === 'number' && isFinite(element)) {
       report.sum += element
       report.validCount += 1
       if(element < report.min) {
